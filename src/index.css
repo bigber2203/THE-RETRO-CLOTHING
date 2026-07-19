@@ -1,0 +1,201 @@
+/* Design System & Aesthetics - THE RETRO CLOTHING 1.O */
+
+:root {
+  /* Color Palette */
+  --bg-dark: #0a0a0a;
+  --bg-dark-rgb: 10, 10, 10;
+  --bg-light: #f5f3f0;
+  --bg-light-rgb: 245, 243, 240;
+  --text-light: #e5e5e5;
+  --text-dark: #121212;
+  --text-muted: #8e8e93;
+  --accent: #c5a880; /* Premium Gold/Bronze */
+  --accent-rgb: 197, 168, 128;
+  --crimson: #8b322c; /* Vintage crimson accent */
+  --card-bg: #141414;
+  --card-border: rgba(197, 168, 128, 0.15);
+
+  /* Fonts */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hide Default Scrollbar (Premium Experience) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 168, 128, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 168, 128, 0.6);
+}
+
+/* Text Selection */
+::selection {
+  background-color: var(--accent);
+  color: var(--bg-dark);
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Root Mount Styling Override */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Global Animations & Utilities */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.split-line {
+  display: block;
+}
+
+.clip-reveal-left {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+  transition: clip-path 1.2s var(--ease-expo);
+}
+
+.clip-reveal-left.active {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.glassmorphism {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+}
+
+/* Magnetic Button Base styling */
+.btn-magnetic-container {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+}
+
+.btn-magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+  color: var(--accent);
+  font-weight: 600;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s var(--ease-expo), border-color 0.4s var(--ease-expo);
+  z-index: 1;
+}
+
+.btn-magnetic::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background-color: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s var(--ease-expo);
+  z-index: -1;
+}
+
+.btn-magnetic:hover {
+  color: var(--bg-dark);
+  border-color: var(--accent);
+}
+
+.btn-magnetic:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Responsive Scaling */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 14px;
+  }
+  
+  .btn-magnetic {
+    padding: 0.8rem 1.6rem;
+  }
+}
